@@ -28,8 +28,11 @@ public sealed class TomlTable : TomlNode, IReadOnlyDictionary<string, TomlNode>
     public bool TryGetValue(string key, [NotNullWhen(true)] out TomlNode? value)
         => Entries.TryGetValue(key, out value);
 
+#if NETSTANDARD2_0
+    // .NET Standard 2.0 の辞書インターフェイスには失敗時の null 許容注釈がない。
     bool IReadOnlyDictionary<string, TomlNode>.TryGetValue(string key, out TomlNode value)
         => Entries.TryGetValue(key, out value);
+#endif
 
     TomlNode IReadOnlyDictionary<string, TomlNode>.this[string key] => Values[key];
     IEnumerable<TomlNode> IReadOnlyDictionary<string, TomlNode>.Values => Entries.Values;

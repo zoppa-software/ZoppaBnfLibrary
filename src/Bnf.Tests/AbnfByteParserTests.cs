@@ -1037,7 +1037,9 @@ public class AbnfByteParserTests
 
         Assert.Equal(expected, match is not null);
         if (match is not null)
-            Assert.Equal(new[] { (0, 1), (1, 2) }, match.Children.Select(child => (child.Offset, child.Length)));
+            Assert.Collection(match.Children,
+                first => Assert.Equal((0, 1), (first.Offset, first.Length)),
+                second => Assert.Equal((1, 2), (second.Offset, second.Length)));
     }
 
     [Fact]

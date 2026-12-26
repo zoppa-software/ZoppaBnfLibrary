@@ -2,7 +2,7 @@
 
 [日本語](README.md)
 
-Bnf provides ABNF, EBNF, and TOML support in one .NET Standard 2.0 library. Reference the Bnf project to build `Bnf.dll`.
+Bnf provides ABNF, EBNF, and TOML support for .NET Standard 2.0 and .NET 10, with AOT compatibility checks on .NET 10. Reference the Bnf project to build `Bnf.dll`.
 
 ## Guides
 

@@ -1,0 +1,13 @@
+<Directives>
+  <Application>
+    <Assembly Name="xunit.assert">
+      <!-- Assert.Equal がリフレクションで生成する列比較用のメソッド。 -->
+      <Type Name="Xunit.Sdk.CollectionTrackerExtensions">
+        <Method Name="AsTracker"><GenericArgument Name="System.Int32, System.Private.CoreLib"/></Method>
+        <Method Name="AsTracker"><GenericArgument Name="System.Int64, System.Private.CoreLib"/></Method>
+        <Method Name="AsTracker"><GenericArgument Name="System.Double, System.Private.CoreLib"/></Method>
+        <Method Name="AsTracker"><GenericArgument Name="System.ValueTuple`3[System.String,System.Type,System.String], System.Private.CoreLib"/></Method>
+      </Type>
+    </Assembly>
+  </Application>
+</Directives>

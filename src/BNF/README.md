@@ -4,7 +4,7 @@
 
 例外メッセージは `CurrentUICulture` が英語（`en-US` など）の場合は英語、それ以外は日本語で表示します。数値などの書式には `CurrentCulture` を使います。
 
-ABNF、EBNF、TOML を一つの .NET Standard 2.0 ライブラリで扱います。プロジェクト参照は Bnf 一つで、出力は `Bnf.dll` です。
+ABNF、EBNF、TOML を一つのライブラリで扱います。.NET Standard 2.0 と .NET 10 に対応し、.NET 10 では AOT 互換性を検査します。プロジェクト参照は Bnf 一つで、出力は `Bnf.dll` です。
 
 ## 機能別 README
 

@@ -4,7 +4,7 @@ ABNF・EBNF で定義した文法を使って入力を照合し、一致した�
 
 ## 導入
 
-ライブラリ `Bnf.dll` の対象は .NET Standard 2.0 です。テストとサンプルは .NET 10 を対象としています。開発には .NET 10 SDK を使用できます。
+ライブラリ `Bnf.dll` は .NET Standard 2.0 と .NET 10 を対象とし、.NET 10 では Native AOT 互換性をビルド時に検査します。テストとサンプルは .NET 10 を対象としています。開発には .NET 10 SDK を使用できます。
 
 リポジトリのルートで、`MyApp` を利用側のプロジェクトに置き換えて実行します。
 
@@ -63,3 +63,13 @@ dotnet run --project src/DynamicTextSample -- 桃 リンゴ
 ```
 
 最後のコマンドは、引数をテンプレートのループで展開して `私は桃,リンゴ,が好きです。` と表示します。
+
+### Native AOT でのテスト
+
+Windows x64 で PowerShell 7、.NET 10 SDK と Visual Studio の「C++ によるデスクトップ開発」を用意し、次を実行します。
+
+```powershell
+pwsh -File src/Aot.Tests/Run.ps1
+```
+
+スクリプトは既存のテストから呼び出しコードを生成し、Native AOT で発行して実行します。通常のテストと合格件数を比較してください。xUnit のコレクション比較で使う型の指定は検証用プロジェクトだけに適用します。
