@@ -64,6 +64,18 @@ dotnet run --project src/DynamicTextSample -- 桃 リンゴ
 
 最後のコマンドは、引数をテンプレートのループで展開して `私は桃,リンゴ,が好きです。` と表示します。
 
+### サンプルの Native AOT 発行
+
+サンプルのプロジェクトで `PublishAot` を有効にしています。Windows x64 では Visual Studio の「C++ によるデスクトップ開発」をインストールし、次のコマンドを実行します。
+
+```powershell
+dotnet publish src/DynamicTextSample -c Release -r win-x64 -o src/DynamicTextSample/bin/native
+./src/DynamicTextSample/bin/native/DynamicTextSample.exe --runtime-info
+./src/DynamicTextSample/bin/native/DynamicTextSample.exe 桃 リンゴ
+```
+
+`--runtime-info` を単独で指定すると、動的コード生成の可否を表示します。Native AOT 版では `IsDynamicCodeSupported=False` になります。通常のランタイムでも設定によっては同じ値になるため、発行時のログでもネイティブコードの生成を確認してください。
+
 ### Native AOT でのテスト
 
 Windows x64 で PowerShell 7、.NET 10 SDK と Visual Studio の「C++ によるデスクトップ開発」を用意し、次を実行します。
