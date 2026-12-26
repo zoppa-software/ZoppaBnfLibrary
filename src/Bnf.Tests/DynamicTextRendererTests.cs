@@ -7,6 +7,38 @@ public class DynamicTextRendererTests
 {
     private const string Template = "私は{foreach item in items}#{item},{end for}が好きです。";
 
+    [Fact]
+    public void RandomAcceptsInclusiveBoundsAndOptionalCount()
+    {
+        Assert.Equal("8", Render("#{random(7, 7) + 1}"));
+        Assert.Equal("8", Render("#{random(7, 7, 1) + 1}"));
+        Assert.Equal("-2,-2,-2", Render("#{random(-2,-2,1+2)}"));
+        Assert.Equal("", Render("#{random(1,6,0)}"));
+        Assert.Equal(int.MaxValue, RandomNumbers.Next(int.MaxValue, int.MaxValue));
+        Assert.Equal(int.MinValue, RandomNumbers.Next(int.MinValue, int.MinValue));
+        var rolls = Render("#{random(-5,6,40)}").Split(',');
+        Assert.Equal(40, rolls.Length);
+        Assert.All(rolls, roll => Assert.InRange(int.Parse(roll), -5, 6));
+    }
+
+    [Fact]
+    public void RandomLoopUsesVariablesAndKeepsExistingReferences()
+    {
+        var data = new Dictionary<string, object?> { ["random"] = 2, ["n"] = 3 };
+        Assert.Equal("234", DynamicTextRenderer.Render(
+            "{foreach x,i in random(random,2,n)}#{x+i}{end for}", data));
+        Assert.Equal("5", Render("{foreach x in random(5,5)}#{x}{end for}"));
+    }
+
+    [Fact]
+    public void RandomRejectsInvalidArguments()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => Render("#{random(2,1)}"));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Render("#{random(1,2,-1)}"));
+        Assert.Throws<InvalidOperationException>(() => Render("#{random(1,2,1.5)}"));
+        Assert.Throws<FormatException>(() => Render("#{random(1)}"));
+    }
+
     private static string Render(string template, params string[] items) =>
         DynamicTextRenderer.Render(template, new Dictionary<string, object?> { ["items"] = items });
 

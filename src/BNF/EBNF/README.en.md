@@ -131,6 +131,14 @@ For Iso mode or custom special sequences, pass the rule name and arguments to `P
 
 NUL separates arguments. The C# literal converts `\0` to NUL. If an argument contains NUL or matching fails, `Parse` returns `null` and `ParseOrThrow` throws `DataException` with the stopping position.
 
+## Random integers
+
+`#{random(1, 6)}` draws one integer from 1 through 6 inclusive. An explicit count of 1 also returns a number. `#{random(-2, 2, 3)}` produces three comma-separated values, allowing duplicates. A count of zero produces empty text. Arguments must be signed 32-bit integers. Reversed bounds and negative counts are invalid.
+
+Use `{foreach x in random(1, 6, 3)}[#{x}]{end for}` to format each value separately. In SQL templates, use a loop for separate parameters.
+
+In C#, `Ebnf.RandomNumbers.Next(1, 6)` returns one integer. `Ebnf.RandomNumbers.Next(1, 6, 3)` draws three integers on each enumeration. Use `ToArray()` to keep the results.
+
 ## Dynamic SQL templates
 
 `DynamicTextParser.Create()` loads the Extended grammar and registers its special sequences. Use `template` as the start rule. A full match returns a tree. A mismatch returns `null`. The parser does not evaluate expressions or generate SQL.

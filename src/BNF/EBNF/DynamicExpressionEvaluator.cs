@@ -76,11 +76,27 @@ internal sealed class DynamicExpressionEvaluator(Func<BnfByteMatch, object?> res
         return result;
     }
 
+    internal (int Min, int Max, int Count) RandomArguments(BnfByteMatch call)
+    {
+        var args = call.Children.Where(c => c.RuleName == "expression").Select(arg =>
+        {
+            var value = Number(Evaluate(arg), arg);
+            if (value != decimal.Truncate(value) || value < int.MinValue || value > int.MaxValue)
+                throw TypeError(arg);
+            return (int)value;
+        }).ToArray();
+        return (args[0], args[1], args.Length == 3 ? args[2] : 1);
+    }
+
     private object? ReadValue(BnfByteMatch node)
     {
         var token = node.Children[0];
         switch (token.RuleName)
         {
+            case "random-call":
+                var (min, max, count) = RandomArguments(token);
+                return count == 1 ? RandomNumbers.Next(min, max)
+                    : string.Join(",", RandomNumbers.Next(min, max, count));
             case "reference":
                 return resolve(token);
             case "number":

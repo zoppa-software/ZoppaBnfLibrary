@@ -133,8 +133,15 @@ public static class DynamicTextRenderer
 
         void RenderLoop(BnfByteMatch loop)
         {
-            var source = loop.Children.Single(c => c.RuleName == "reference");
-            if (Resolve(source) is not IEnumerable items || items is string)
+            var source = loop.Children.Single(c => c.RuleName is "reference" or "random-call");
+            object? collection;
+            if (source.RuleName == "random-call")
+            {
+                var (min, max, count) = evaluator.RandomArguments(source);
+                collection = RandomNumbers.Next(min, max, count);
+            }
+            else collection = Resolve(source);
+            if (collection is not IEnumerable items || items is string)
                 throw new ArgumentException(BnfMessages.Format("ExpectedDynamicCollection", source.Value));
             var name = loop.Children.Single(c => c.RuleName == "identifier").Value;
             var indexName = loop.Children.SingleOrDefault(c => c.RuleName == "index-variable")?.Value;
