@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="EmptySource" xml:space="preserve">
+    <value>Expected a rule or a blank line.</value>
+  </data>
+  <data name="RuleMustStartAtLineBeginning" xml:space="preserve">
+    <value>Rule names must start at the beginning of a line.</value>
+  </data>
+  <data name="RuleRequiresLineEnding" xml:space="preserve">
+    <value>Expected a line break at the end of the rule.</value>
+  </data>
+  <data name="InvalidRepetitionBounds" xml:space="preserve">
+    <value>The maximum repetition count must be at least the minimum.</value>
+  </data>
+  <data name="ExcessiveNesting" xml:space="preserve">
+    <value>Nesting is too deep.</value>
+  </data>
+  <data name="ExpectedValuePrefix" xml:space="preserve">
+    <value>Expected a numeric or string prefix.</value>
+  </data>
+  <data name="ExpectedPrintableCharacterOrClosing" xml:space="preserve">
+    <value>Expected a printable ASCII character or '{0}'.</value>
+  </data>
+  <data name="InvalidNumericRange" xml:space="preserve">
+    <value>The end of a numeric range must be at least its start.</value>
+  </data>
+  <data name="NumericValueTooLarge" xml:space="preserve">
+    <value>Numeric values cannot exceed 8 bytes (64 bits).</value>
+  </data>
+  <data name="ExpectedDigit" xml:space="preserve">
+    <value>Expected a base-{0} digit.</value>
+  </data>
+  <data name="ExpectedRuleNameOrElement" xml:space="preserve">
+    <value>Expected a rule name or grammar element.</value>
+  </data>
+  <data name="ExpectedLineFeed" xml:space="preserve">
+    <value>Expected a line break.</value>
+  </data>
+  <data name="ExpectedCharacter" xml:space="preserve">
+    <value>Expected '{0}'.</value>
+  </data>
+  <data name="MissingBaseRule" xml:space="preserve">
+    <value>Define rule '{0}' before adding alternatives.</value>
+  </data>
+  <data name="DuplicateBaseRule" xml:space="preserve">
+    <value>Rule '{0}' has multiple base definitions.</value>
+  </data>
+  <data name="UndefinedStartRule" xml:space="preserve">
+    <value>Start rule '{0}' is undefined.</value>
+  </data>
+  <data name="UndefinedReferencedRule" xml:space="preserve">
+    <value>Rule '{0}' is undefined.</value>
+  </data>
+  <data name="UnsupportedProse" xml:space="preserve">
+    <value>Prose values cannot be matched against bytes.</value>
+  </data>
+  <data name="UnsupportedExpression" xml:space="preserve">
+    <value>Expression '{0}' cannot be matched against bytes.</value>
+  </data>
+  <data name="ParseErrorWithLocation" xml:space="preserve">
+    <value>Line {0}, column {1}: {2}</value>
+  </data>
+  <data name="CommandParseFailed" xml:space="preserve">
+    <value>Could not parse the arguments. {0}</value>
+  </data>
+  <data name="CommandArgumentPosition" xml:space="preserve">
+    <value>Stopped in argument {0} at character {1} ('{2}').</value>
+  </data>
+  <data name="CommandArgumentEnd" xml:space="preserve">
+    <value>Stopped at the end of argument {0} (matched {1} characters).</value>
+  </data>
+  <data name="CommandInputEnd" xml:space="preserve">
+    <value>Stopped at the end of the input.</value>
+  </data>
+  <data name="InvalidQuerySyntax" xml:space="preserve">
+    <value>Invalid query syntax.</value>
+  </data>
+  <data name="QueryStartExceedsEnd" xml:space="preserve">
+    <value>The start position exceeds the end position.</value>
+  </data>
+  <data name="InvalidQueryBound" xml:space="preserve">
+    <value>Query range positions must be nonnegative integers.</value>
+  </data>
+  <data name="RecursiveExclusion" xml:space="preserve">
+    <value>Circular rule reference in the exclusion expression.</value>
+  </data>
+  <data name="EmptyGrammar" xml:space="preserve">
+    <value>Define at least one rule.</value>
+  </data>
+  <data name="DuplicateRule" xml:space="preserve">
+    <value>Duplicate rule '{0}'.</value>
+  </data>
+  <data name="UndefinedRule" xml:space="preserve">
+    <value>Rule '{0}' is undefined.</value>
+  </data>
+  <data name="ExpectedDefinition" xml:space="preserve">
+    <value>Expected '=' or '::=' after the rule name.</value>
+  </data>
+  <data name="ExpectedTerminator" xml:space="preserve">
+    <value>Expected ';' or '.' at the end of the rule.</value>
+  </data>
+  <data name="ExpectedElement" xml:space="preserve">
+    <value>Expected a string, a rule name, or a parenthesized expression.</value>
+  </data>
+  <data name="TooDeep" xml:space="preserve">
+    <value>Expression nesting is too deep.</value>
+  </data>
+  <data name="UnclosedLiteral" xml:space="preserve">
+    <value>Unterminated string literal.</value>
+  </data>
+  <data name="ExpectedName" xml:space="preserve">
+    <value>Expected a rule name.</value>
+  </data>
+  <data name="ExpectedToken" xml:space="preserve">
+    <value>Expected '{0}'.</value>
+  </data>
+  <data name="UnclosedComment" xml:space="preserve">
+    <value>Unterminated comment.</value>
+  </data>
+  <data name="UnclosedSpecial" xml:space="preserve">
+    <value>Expected '?' to close the special sequence.</value>
+  </data>
+  <data name="EmptySpecial" xml:space="preserve">
+    <value>The special sequence name is empty.</value>
+  </data>
+  <data name="RecursiveException" xml:space="preserve">
+    <value>Recursive rule '{0}' cannot appear on the right side of the exception operator.</value>
+  </data>
+  <data name="UnknownSpecial" xml:space="preserve">
+    <value>No matcher is registered for special sequence '{0}'.</value>
+  </data>
+  <data name="InvalidSpecialWidth" xml:space="preserve">
+    <value>The matcher for special sequence '{0}' returned an invalid byte count of {1}.</value>
+  </data>
+  <data name="InvalidSpecialName" xml:space="preserve">
+    <value>Special sequence names cannot consist entirely of whitespace or contain '?'.</value>
+  </data>
+  <data name="ExpectedIsoDefinition" xml:space="preserve">
+    <value>Expected '=' after the rule name.</value>
+  </data>
+  <data name="MissingTomlGrammarResource" xml:space="preserve">
+    <value>The embedded TOML ABNF resource was not found.</value>
+  </data>
+  <data name="TomlSyntaxError" xml:space="preserve">
+    <value>TOML syntax error at byte offset {0}.</value>
+  </data>
+  <data name="ExpectedTomlMatch" xml:space="preserve">
+    <value>Expected a match for the toml rule.</value>
+  </data>
+  <data name="TomlKeyConflict" xml:space="preserve">
+    <value>Conflicting definition of key '{0}' at byte offset {1}.</value>
+  </data>
+  <data name="InvalidTomlUnicodeEscape" xml:space="preserve">
+    <value>Invalid Unicode escape.</value>
+  </data>
+  <data name="InvalidTomlDateTime" xml:space="preserve">
+    <value>Invalid TOML date or time '{0}'.</value>
+  </data>
+  <data name="UnexpectedTomlValueRule" xml:space="preserve">
+    <value>Unsupported TOML value rule '{0}'.</value>
+  </data>
+  <data name="InvalidTomlEscape" xml:space="preserve">
+    <value>Invalid TOML escape sequence '\{0}'.</value>
+  </data>
+  <data name="InvalidTomlEncoding" xml:space="preserve">
+    <value>Invalid TOML character encoding at byte offset {0}.</value>
+  </data>
+  <data name="UninitializedTomlResult" xml:space="preserve">
+    <value>The parse result has not been initialized.</value>
+  </data>
+  <data name="InvalidDynamicTemplate" xml:space="preserve"><value>Invalid template at byte offset {0}.</value></data>
+  <data name="ExpectedDynamicCollection" xml:space="preserve"><value>Expected a collection for {0}.</value></data>
+  <data name="UnsupportedDynamicPart" xml:space="preserve"><value>Rendering {0} is not supported.</value></data>
+  <data name="UnknownDynamicReference" xml:space="preserve"><value>Cannot resolve reference {0}.</value></data>
+  <data name="InvalidDynamicDate" xml:space="preserve"><value>Invalid date or time at byte offset {0}.</value></data>
+  <data name="DynamicDivisionByZero" xml:space="preserve"><value>Division by zero at byte offset {0}.</value></data>
+  <data name="DynamicTypeMismatch" xml:space="preserve"><value>Invalid expression type at byte offset {0}, length {1}.</value></data>
+  <data name="DuplicateLoopVariable" xml:space="preserve"><value>The item and index cannot share the name '{0}'.</value></data>
+</root>

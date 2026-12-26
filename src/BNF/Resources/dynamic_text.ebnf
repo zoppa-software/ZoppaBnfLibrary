@@ -1,0 +1,44 @@
+(* Extended EBNF. DynamicTextParser.Create registers the special sequences.
+   Escape a literal opening brace or replacement opener with a backslash. *)
+template      = { part } ;
+part          = chunk | replacement | if-block | for-block | empty-tag ;
+chunk         = ? template text ? ;
+replacement   = ( "#{" | "!{" | "${" ), ws, expression, ws, "}" ;
+empty-tag     = "{}" ;
+
+if-block      = "{if", ws1, expression, ws, "}", template,
+                { "{else", ws1, "if", ws1, expression, ws, "}", template },
+                [ "{else", ws, "}", template ],
+                "{end", ws1, "if", ws, "}" ;
+for-block     = "{", ( "foreach" | "for", ws1, "each" ), ws1,
+                identifier, [ ws, ",", ws, index-variable ], ws1, "in", ws1, reference, ws, "}", template,
+                "{end", ws1, "for", ws, "}" ;
+index-variable = identifier ;
+
+expression    = or-expr ;
+or-expr       = and-expr, { ws, "or", logical-gap, and-expr } ;
+and-expr      = not-expr, { ws, "and", logical-gap, not-expr } ;
+not-expr      = "not", logical-gap, not-expr | comparison ;
+logical-gap   = ws1 | ? before opening parenthesis ? ;
+comparison    = sum, [ ws, ( "=" | "<>" | "!=" | "<" | "<=" | ">" | ">=" ), ws, sum ] ;
+sum           = product, { ws, ( "+" | "-" ), ws, product } ;
+product       = factor, { ws, ( "*" | "/" ), ws, factor } ;
+factor        = ( "+" | "-" ), ws, factor | value | "(", ws, expression, ws, ")" ;
+value         = reference | ( number | string | datetime
+              | "true" | "false" | "null" | "nothing" ), word-end ;
+reference     = identifier, { ".", identifier } ;
+identifier    = ( ( letter, { letter | digit } ) - reserved ), word-end ;
+word-end      = ? end of word ? ;
+reserved      = "true" | "false" | "null" | "nothing" | "and" | "or" | "not"
+              | "if" | "else" | "end" | "foreach" | "for" | "each" | "in" ;
+letter        = ? ASCII letter or underscore ? ;
+digit         = ? ASCII digit ? ;
+number        = digit, { digit }, [ ".", digit, { digit } ] ;
+string        = "'", { "''" | "\'" | "\\" | string-text }, "'" ;
+string-text   = ? string text ? ;
+datetime      = "#", datetime-text, "#" ;
+datetime-text = pair, pair, "-", pair, "-", pair,
+                [ ( " " | "T" ), pair, ":", pair, [ ":", pair ] ] ;
+pair          = digit, digit ;
+ws            = [ ws1 ] ;
+ws1           = ? whitespace ? ;

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DynamicTextSample/DynamicTextSample.csproj" />
+  <Project Path="BNF/Bnf.csproj" />
+  <Project Path="Bnf.Tests/Bnf.Tests.csproj" />
+  <Project Path="TomlAbnf.Tests/TomlAbnf.Tests.csproj" />
+</Solution>
